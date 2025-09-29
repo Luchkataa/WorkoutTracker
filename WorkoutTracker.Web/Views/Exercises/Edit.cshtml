@@ -1,0 +1,66 @@
+﻿@model WorkoutTracker.Web.Models.ExerciseViewModel
+
+@{
+    ViewData["Title"] = "Edit Exercise";
+}
+
+<div class="container mt-4">
+    <div class="card shadow rounded">
+        <div class="card-header bg-primary text-white">
+            <h2>Edit Exercise</h2>
+        </div>
+        <div class="card-body">
+            <form asp-action="Edit" method="post">
+                <input type="hidden" asp-for="Id" />
+                <input type="hidden" asp-for="WorkoutId" />
+
+                <div class="mb-3">
+                    <label asp-for="Name" class="form-label"></label>
+                    <input asp-for="Name" class="form-control" />
+                    <span asp-validation-for="Name" class="text-danger"></span>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label asp-for="Sets" class="form-label"></label>
+                        <input asp-for="Sets" class="form-control" />
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label asp-for="Reps" class="form-label"></label>
+                        <input asp-for="Reps" class="form-control" />
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label asp-for="Weight" class="form-label"></label>
+                        <input asp-for="Weight" class="form-control" />
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Duration" class="form-label"></label>
+                    <input asp-for="Duration" class="form-control" />
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="PerformedAt" class="form-label"></label>
+                    <input asp-for="PerformedAt" class="form-control" type="datetime-local" />
+                </div>
+
+                <div class="d-flex justify-content-between">
+                    <a asp-action="Details" asp-controller="Workouts" asp-route-id="@Model.WorkoutId" class="btn btn-secondary">
+                        Cancel
+                    </a>
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                </div>
+
+                @if (ViewBag.Error != null)
+                {
+                    <div class="alert alert-danger mt-3">@ViewBag.Error</div>
+                }
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

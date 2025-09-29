@@ -1,0 +1,216 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - WorkoutTracker</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #4361ee;
+            --dark-blue: #3a0ca3;
+            --accent-green: #6BCB77;
+            --light-gray: #f8f9fa;
+            --text-gray: #495057;
+            --border-gray: #e9ecef;
+            --error-red: #e63946;
+            --hero-gradient: linear-gradient(135deg, #1CB5E0, #000851);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f5f7fa;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            color: var(--text-gray);
+        }
+
+        .dashboard-container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 2rem auto;
+            position: relative;
+        }
+
+        .logout-btn {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: var(--error-red);
+            color: white;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+            .logout-btn:hover {
+                background: #d62c3a;
+                transform: translateY(-2px);
+                box-shadow: 0 3px 10px rgba(230, 57, 70, 0.3);
+            }
+
+        .dashboard-hero {
+            background: var(--hero-gradient);
+            color: white;
+            padding: 4rem 2rem;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            margin-bottom: 3rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+            .dashboard-hero h1 {
+                font-size: 2.5rem;
+                font-weight: 700;
+                margin-bottom: 1rem;
+                position: relative;
+                z-index: 2;
+            }
+
+            .dashboard-hero p {
+                font-size: 1.2rem;
+                opacity: 0.9;
+                max-width: 600px;
+                margin: 0 auto;
+                position: relative;
+                z-index: 2;
+            }
+
+        .action-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .action-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+            padding: 2rem;
+            transition: all 0.3s ease;
+            text-align: center;
+            border: 1px solid var(--border-gray);
+        }
+
+            .action-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+            }
+
+            .action-card i {
+                font-size: 2.5rem;
+                margin-bottom: 1.5rem;
+                color: var(--primary-blue);
+            }
+
+            .action-card h3 {
+                font-size: 1.5rem;
+                margin-bottom: 1rem;
+                color: var(--primary-blue);
+            }
+
+            .action-card p {
+                color: var(--text-gray);
+                margin-bottom: 1.5rem;
+            }
+
+        .btn-dashboard {
+            background: linear-gradient(135deg, var(--primary-blue), var(--dark-blue));
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            width: 80%;
+        }
+
+            .btn-dashboard:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 5px 15px rgba(67, 97, 238, 0.3);
+                color: white;
+            }
+
+        .stats-container {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        .logout-wrapper {
+            display: flex;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        .logout-btn.centered {
+            position: static;
+            background: var(--error-red);
+            padding: 0.8rem 1.6rem;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+            .logout-btn.centered:hover {
+                background: #d62c3a;
+                transform: translateY(-2px);
+                box-shadow: 0 3px 10px rgba(230, 57, 70, 0.3);
+            }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <div class="dashboard-hero">
+            <h1>Welcome Back!</h1>
+            <p>Track your workouts, view your progress, and stay fit.</p>
+        </div>
+
+        <div class="action-grid">
+            <div class="action-card">
+                <i class="fas fa-plus-circle"></i>
+                <h3>Create New Workout</h3>
+                <p>Start tracking a new workout session</p>
+                <a href="@Url.Action("Create", "Workouts")" class="btn-dashboard">Get Started</a>
+            </div>
+
+            <div class="action-card">
+                <i class="fas fa-dumbbell"></i>
+                <h3>View Workouts</h3>
+                <p>Browse your previous workout sessions</p>
+                <a href="@Url.Action("Index", "Workouts")" class="btn-dashboard">View History</a>
+            </div>
+        </div>
+        <div class="logout-wrapper">
+            <a asp-controller="Users" asp-action="Edit" asp-route-id="@ViewBag.UserId" class="logout-btn centered" style="background: var(--accent-green); margin-right: 1rem;">
+                <i class="fas fa-user-edit"></i> Edit Profile
+            </a>
+            <a asp-controller="Account" asp-action="Logout" class="logout-btn centered">
+                <i class="fas fa-sign-out-alt"></i> Log Out
+            </a>
+        </div>
+
+    </div>
+</body>
+</html>

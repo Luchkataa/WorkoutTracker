@@ -1,0 +1,98 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+
+<style>
+    html, body {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+    }
+
+    .split-layout {
+        display: flex;
+        min-height: 100vh;
+    }
+
+    .image-section {
+        flex: 1;
+        background-image: url('/images/dsa.png');
+        background-size: cover;
+        background-position: center;
+    }
+
+    .content-section {
+        flex: 1;
+        background: linear-gradient(135deg, #286198, #153761);
+        color: white;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 2rem;
+        text-align: center;
+    }
+
+        .content-section h1 {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .content-section p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            max-width: 400px;
+            font-family: 'Open Sans', sans-serif;
+        }
+
+    .btn-custom {
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+        .btn-custom:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+    .btn-register {
+        background: #6BCB77;
+        border-color: #6BCB77;
+    }
+
+    /* Specific override for the Register button */
+    .btn-wrapper .btn.btn-register {
+        background: #6BCB77;
+        border-color: #6BCB77;
+        color: white; /* Ensure text is readable */
+    }
+
+        /* Hover state */
+        .btn-wrapper .btn.btn-register:hover {
+            background: #5ab767; /* Slightly darker green */
+            border-color: #5ab767;
+        }
+
+    .btn-wrapper {
+        width: 75%;
+        margin-bottom: 1rem;
+    }
+
+</style>
+
+<div class="split-layout">
+    <div class="image-section"></div>
+
+    <div class="content-section">
+        <h1>Welcome to the Workout Tracker</h1>
+        <p>Track your workouts, monitor progress, and stay motivated with ease.</p>
+
+        <div class="btn-wrapper">
+            <a href="@Url.Action("Register", "Account")" class="btn btn-register btn-lg w-100 btn-custom">Register</a>
+        </div>
+        <div class="btn-wrapper">
+            <a href="@Url.Action("Login", "Account")" class="btn btn-light btn-lg w-100 btn-custom">Log In</a>
+        </div>
+    </div>
+</div>

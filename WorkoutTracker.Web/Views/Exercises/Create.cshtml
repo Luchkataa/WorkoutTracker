@@ -1,0 +1,206 @@
+﻿@model WorkoutTracker.Web.Models.ExerciseViewModel
+@{
+    ViewData["Title"] = "Add Exercise";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .exercise-form-container {
+        background: white;
+        border-radius: 16px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        padding: 2.5rem;
+        margin: 2rem auto;
+        width: 90%;
+        max-width: 600px;
+    }
+
+    .exercise-form-header {
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+
+        .exercise-form-header h2 {
+            color: #4361ee;
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #4361ee, #3a0ca3);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+
+    .form-label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+        color: #495057;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 0.9rem 1.2rem;
+        border: 1px solid #e9ecef;
+        border-radius: 8px;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        background-color: #f8f9fa;
+    }
+
+        .form-control:focus {
+            border-color: #4361ee;
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+            outline: none;
+            background-color: white;
+        }
+
+    .btn-save {
+        background: linear-gradient(135deg, #6BCB77, #4CAF50);
+        color: white;
+        border: none;
+        padding: 0.9rem 1.5rem;
+        border-radius: 8px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        width: 100%;
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+    }
+
+        .btn-save:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(107, 203, 119, 0.3);
+        }
+
+    .btn-cancel {
+        background: white;
+        color: #4361ee;
+        border: 2px solid #4361ee;
+        padding: 0.8rem 1.5rem;
+        border-radius: 8px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        width: 100%;
+        text-align: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+    }
+
+        .btn-cancel:hover {
+            background: #f8f9fa;
+        }
+
+    .text-danger {
+        color: #e63946;
+        font-size: 0.85rem;
+        margin-top: 0.25rem;
+        display: block;
+    }
+
+    .input-validation-error {
+        border-color: #e63946;
+    }
+
+        .input-validation-error:focus {
+            box-shadow: 0 0 0 3px rgba(230, 57, 70, 0.2);
+        }
+
+    @@media (max-width: 768px) {
+        .exercise-form-container {
+            padding: 1.5rem;
+        }
+    }
+</style>
+
+<div class="exercise-form-container">
+    <div class="exercise-form-header">
+        <h2>Add Exercise</h2>
+    </div>
+
+    <form asp-action="Create" method="post">
+        <input type="hidden" asp-for="WorkoutId" />
+
+        <div class="form-group">
+            <label asp-for="Name" class="form-label">
+                <i class="fas fa-dumbbell"></i> Exercise Name
+            </label>
+            <input asp-for="Name" class="form-control" placeholder="e.g., Bench Press, Squats" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label asp-for="Sets" class="form-label">
+                        <i class="fas fa-layer-group"></i> Sets
+                    </label>
+                    <input asp-for="Sets" type="number" min="1" class="form-control" />
+                    <span asp-validation-for="Sets" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label asp-for="Reps" class="form-label">
+                        <i class="fas fa-redo"></i> Reps
+                    </label>
+                    <input asp-for="Reps" type="number" min="1" class="form-control" />
+                    <span asp-validation-for="Reps" class="text-danger"></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label asp-for="Weight" class="form-label">
+                        <i class="fas fa-weight-hanging"></i> Weight (kg)
+                    </label>
+                    <input asp-for="Weight" type="number" step="0.1" min="0" class="form-control" />
+                    <span asp-validation-for="Weight" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label asp-for="Duration" class="form-label">
+                        <i class="fas fa-clock"></i> Duration (min)
+                    </label>
+                    <input asp-for="Duration" type="number" min="1" class="form-control" />
+                    <span asp-validation-for="Duration" class="text-danger"></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="PerformedAt" class="form-label">
+                <i class="fas fa-calendar-alt"></i> Performed At
+            </label>
+            <input asp-for="PerformedAt" class="form-control" type="datetime-local" />
+            <span asp-validation-for="PerformedAt" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn-save">
+            <i class="fas fa-save"></i> Save Exercise
+        </button>
+        <a asp-controller="Workouts" asp-action="Index" class="btn-cancel">
+            <i class="fas fa-times"></i> Cancel
+        </a>
+    </form>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
